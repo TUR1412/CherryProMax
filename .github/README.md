@@ -1,13 +1,17 @@
 <p align="center"><a href="https://github.com/TUR1412"><img src="https://github.com/TUR1412.png?size=128" width="72" height="72" alt="TUR1412"></a></p>
 <h1 align="center">CherryProMax</h1>
-<p align="center"><strong>让请求有始有终。</strong><br>Cherry Studio · Independent desktop edition</p>
-<p align="center">增强版作者与维护者 <a href="https://github.com/TUR1412">TUR1412</a> · <a href="https://github.com/TUR1412/CherryProMax/compare/main...pro-max">分支差异</a> · <a href="https://github.com/CherryHQ/cherry-studio">上游项目</a></p>
+<p align="center"><strong>Cherry Studio 功能开发与 PR 维护仓库</strong><br>Feature branches for upstream contributions</p>
+<p align="center">维护者 <a href="https://github.com/TUR1412">TUR1412</a> · <a href="https://github.com/TUR1412/CherryProMax/compare/main...feature/model-retry">本分支差异</a> · <a href="https://github.com/CherryHQ/cherry-studio">上游项目</a></p>
 
-## 从源码开始，而不是从安装包开始
+## 仓库用途
 
-**`pro-max` 是 CherryProMax 的长期产品分支。** 目标是直接从这棵源码树构建增强版客户端，不要求用户先安装原版再打补丁。新增功能和修复在这里开发、测试和维护。`main` 保留上游对照，更新由维护者按需选择，不自动合并到产品分支。
+这个 Fork 用于保存我对 Cherry Studio 的源码级功能修改、回归测试和后续 PR 准备，不作为独立桌面客户端发行仓库。
 
-> **开发中，尚未发布独立安装包。** 本分支以 [Cherry Studio `5b573a23`](https://github.com/CherryHQ/cherry-studio/commit/5b573a235dc05bee7df1015073331c403f454531) 为起点。`package.json` 的版本字段来自上游，不是 CherryProMax 的发行版本。当前打包配置仍需完成应用标识、用户数据、协议注册及更新通道隔离。请勿用开发构建覆盖正式安装。
+- `main`：保持为上游同步分支，只用于跟进 CherryHQ/cherry-studio 的官方源码，不放个人功能、不直接在这里开发。
+- `feature/*`：每一个功能单独一个分支，用于开发、测试、展示差异，以及后续向官方提交 PR。
+- `CherryPlus`：实际使用和发布的 Windows 本地补丁版，独立维护，不把安装器和补丁产物混进这个 Fork。
+
+当前分支：`feature/model-retry`，集中处理模型请求重试、备用密钥回退、冷却策略和失败信息脱敏。
 
 ## 本分支做了什么
 
@@ -21,12 +25,12 @@
 
 ## 与 CherryPlus 的区别
 
-[CherryPlus](https://github.com/TUR1412/CherryPlus) 是 TUR1412 单独维护的 Windows 补丁项目。[3.5.1 的发布记录](https://github.com/TUR1412/CherryPlus/commit/21cf72314c9e35734fed4008ffc6e7b82e4af11ef67b0583ff40823a7151c02f) 可核对其实现。持续重试、PVP 快速恢复、断流草稿、智能体续接、批量密钥与端点管理，均需在这个分支分别移植和验证。补丁的测试结果不等于完整版已通过验收。
+[CherryPlus](https://github.com/TUR1412/CherryPlus) 是 TUR1412 单独维护的 Windows 补丁发布仓库。CherryProMax 只保留源码功能分支，不存放补丁安装器、ASAR 产物、真实密钥、日志、数据库或本机配置。
 
 ## English
 
-**CherryProMax is the independent desktop source edition maintained by [TUR1412](https://github.com/TUR1412).** `pro-max` is the long-lived product branch, not an automatically refreshed mirror. `main` is an upstream reference. Upstream contributions are prepared separately so that branding and distribution changes do not become part of a feature review.
+**CherryProMax is a source-level feature and PR preparation fork maintained by [TUR1412](https://github.com/TUR1412).** The `main` branch tracks upstream Cherry Studio. Each `feature/*` branch contains one focused change for review and possible upstream contribution.
 
-This development snapshot revalidates replacement credentials, respects explicit retry directives and limits error details in retry status and logs. A standalone installer is not available yet. [CherryPlus](https://github.com/TUR1412/CherryPlus) is a separate Windows patch, not a build of this branch.
+The current `feature/model-retry` branch revalidates replacement credentials, respects explicit retry directives and limits error details in retry status and logs. [CherryPlus](https://github.com/TUR1412/CherryPlus) remains the separate Windows patch release project. This fork is not an independent desktop distribution.
 
 Cherry Studio is developed by CherryHQ and its contributors. Original authorship and history are retained. This fork is unofficial. / 原版由 CherryHQ 及其贡献者开发，本项目保留原作者署名与历史，不代表官方。[AGPL-3.0](../LICENSE) · [上游说明 / Upstream README](../README.md)
